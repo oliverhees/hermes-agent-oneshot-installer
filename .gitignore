@@ -1,0 +1,45 @@
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+
+# Local SSH keys / configs
+*.key
+*_rsa
+*_ed25519
+*.pem
+!*.pem.example
+
+# Backup artifacts
+*.backup
+*.backup.*
+*.bak
+*.tar.gz
+*.zip
+
+# Local working files
+local-backups/
+hermes-data/
+caddy-data/
+caddy-config/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/

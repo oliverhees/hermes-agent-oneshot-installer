@@ -1,0 +1,73 @@
+name: Bug report
+description: Something doesn't work as expected
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please redact any real domains, IPs, or secrets from the output you paste.
+
+  - type: dropdown
+    id: client-os
+    attributes:
+      label: Client OS (your local machine)
+      options:
+        - macOS
+        - Linux
+        - Windows (PowerShell)
+        - Windows (WSL2)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: server-os
+    attributes:
+      label: Server OS
+      options:
+        - Ubuntu 24.04
+        - Ubuntu 22.04
+        - Debian 12
+        - Other (please describe in details)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: provider
+    attributes:
+      label: VPS Provider
+      options:
+        - Hetzner Cloud
+        - Hetzner Robot (dedicated)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: script
+    attributes:
+      label: Which script were you running?
+      placeholder: "e.g. install-hermes.sh"
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, what did you see instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Last 30 lines of `docker compose logs caddy` or the script's terminal output. Code-fenced if possible.
+      render: shell
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Confirmation
+      options:
+        - label: I redacted real domains/IPs/secrets from the paste
+          required: true
